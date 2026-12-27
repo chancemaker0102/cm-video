@@ -50,7 +50,7 @@
   function fill(k,v){var g=group(k),i=g&&g.querySelector('input[type=text],textarea,select');if(i)i.value=v;return !!i}
   function wire(){
     nat=document.querySelector('form[id^="addForm"]');if(!nat)return;
-    var w=nat.closest('.form-widget');w.classList.add('cma-nat');f.parentNode.appendChild(w);
+    var w=nat.closest('.form-widget');w.classList.add('cma-nat');root.parentNode.insertBefore(w,root.nextSibling);
     var p=nat.querySelector('.privacy .form-control');if(p)$('policy').innerHTML=p.innerHTML;
     each(w.querySelectorAll('.modal_site_alert'),function(m){new MutationObserver(function(){if(m.style.display==='none')return;sb.disabled=false;msg.textContent=/complete/.test(m.id)?'접수되었습니다. 확인 후 연락드리겠습니다.':''}).observe(m,{attributes:true,attributeFilter:['style']})});
   }
